@@ -1,0 +1,17 @@
+{%- extends "aircust/templates/pages/shop_base.html" -%}
+
+{% block title %}Airport Shops{% endblock %}
+
+{% block content %}
+<h2>Airport Shops</h2>
+
+<div class="shop-list">
+{% for shop in shops %}
+  <div class="shop-card">
+    <h3>{{ shop.shop_name }}</h3>
+    <p>Shop No: {{ shop.shop_number }} | Status: {{ shop.status }}</p>
+    <a href="/shop_detail?shop={{ shop.name }}">View Details →</a>
+  </div>
+{% endfor %}
+</div>
+{% endblock %}

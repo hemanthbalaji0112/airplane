@@ -29,7 +29,7 @@ app_license = "mit"
 # app_include_js = "/assets/aircust/js/aircust.js"
 
 # include js, css files in header of web template
-# web_include_css = "/assets/aircust/css/aircust.css"
+web_include_css = "/assets/aircust/css/shops.css"
 # web_include_js = "/assets/aircust/js/aircust.js"
 
 # include custom scss in every website theme (without file extension ".scss")
@@ -72,6 +72,9 @@ app_license = "mit"
 
 # automatically load and sync documents of this doctype from downstream apps
 # importable_doctypes = [doctype_1]
+
+# Fixtures
+fixtures = ["Shop Type"]
 
 # Jinja
 # ----------
@@ -256,3 +259,8 @@ app_license = "mit"
 # List of apps whose translatable strings should be excluded from this app's translations.
 # ignore_translatable_strings_from = []
 
+scheduler_events = {
+    "monthly": [
+        "aircust.airport_shop_management.doctype.rent_contract.rent_contract.send_rent_reminders"
+    ]
+}

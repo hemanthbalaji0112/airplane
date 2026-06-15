@@ -1,0 +1,34 @@
+{%- extends "aircust/templates/pages/shop_base.html" -%}
+
+{% block title %}{{ shop.shop_name }}{% endblock %}
+
+{% block content %}
+<div class="shop-detail">
+  <h1>{{ shop.shop_name }}</h1>
+
+  <p><b>Shop Number:</b> {{ shop.shop_number }}</p>
+  <p><b>Status:</b> {{ shop.status }}</p>
+  <p><b>Area:</b> {{ shop.area }}</p>
+
+  <hr>
+
+  <h3>Tenant Info</h3>
+  <p>{{ shop.tenant }}</p>
+
+  <h3>Rent Info</h3>
+  <p>{{ shop.rent_amount }}</p>
+
+  <h3>Contract End</h3>
+  <p>{{ shop.contract_expiry_date }}</p>
+
+  <hr>
+
+  <a class="btn" href="/app/shop-lead/new?shop={{ shop.name }}">
+    Interested in this shop?
+  </a>
+
+  <br><br>
+
+  <a class="btn btn-outline" href="/shops">← Back to Shops</a>
+</div>
+{% endblock %}

@@ -1,0 +1,46 @@
+{% extends "templates/web.html" %}
+
+{% block page_content %}
+
+<h1>Flights</h1>
+
+{% set flights = frappe.get_all(
+    "Airplane Flight",
+    filters={"is_published": 1},
+    fields=[
+        "name",
+        "route",
+        "airplane",
+        "source_airport_code",
+        "destination_airport_code",
+        "date_of_departure",
+        "time_of_departure",
+        "duration"
+    ]
+) %}
+
+{% for flight in flights %}
+
+<div>
+    <h3>{{ flight.airplane }}</h3>
+
+    <p>Source: {{ flight.source_airport_code }}</p>
+
+    <p>Destination: {{ flight.destination_airport_code }}</p>
+
+    <p>Date: {{ flight.date_of_departure }}</p>
+
+    <p>Time: {{ flight.time_of_departure }}</p>
+
+    <p>Duration: {{ flight.duration }}</p>
+
+    <a href="/{{ flight.route }}">
+        View Flight
+    </a>
+</div>
+
+<hr>
+
+{% endfor %}
+
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends "templates/web.html" %}
+
+{% block page_content %}
+
+<div
+    style="
+        width: 300px;
+        height: 200px;
+        background-color: {{ frappe.form_dict.color or 'black' }};
+        border: 1px solid black;
+    ">
+</div>
+
+{% endblock %}

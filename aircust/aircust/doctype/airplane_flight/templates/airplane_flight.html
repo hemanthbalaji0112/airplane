@@ -1,0 +1,54 @@
+{% extends "templates/web.html" %}
+
+{% block page_content %}
+
+{% set airplane_doc = frappe.get_doc("Airplane", doc.airplane) %}
+{% set airline = frappe.get_doc("Airline", airplane_doc.airline) %}
+
+<h1>{{ doc.name }}</h1>
+
+<p>
+    <strong>Airline:</strong>
+    {{ airplane_doc.airline }}
+</p>
+
+{% if airline.website %}
+<p>
+    <a href="{{ airline.website }}" target="_blank">
+        Visit Airline Website
+    </a>
+</p>
+{% endif %}
+
+<p>
+    <strong>Source Airport Code:</strong>
+    {{ doc.source_airport_code }}
+</p>
+
+<p>
+    <strong>Destination Airport Code:</strong>
+    {{ doc.destination_airport_code }}
+</p>
+
+<p>
+    <strong>Date of Departure:</strong>
+    {{ frappe.utils.format_date(doc.date_of_departure, "d MMMM, YYYY") }}
+</p>
+
+<p>
+    <strong>Time of Departure:</strong>
+    {{ doc.time_of_departure }}
+</p>
+
+<p>
+    <strong>Duration:</strong>
+    {{ frappe.utils.format_duration(doc.duration) }}
+</p>
+
+<br>
+
+<a href="/flight-booking-web-form?flight={{ doc.name }}" class="btn btn-primary">
+    Book Flight
+</a>
+
+{% endblock %}
